@@ -17,5 +17,3 @@ databaseChangeLog:
       file: db/changelog/changes/08-create-categories-table.yaml
   - include:
       file: db/changelog/changes/09-create-book-category-table.yaml
-  - include:
-      file: db/changelog/changes/10-add-is-deleted-to-categories.yaml

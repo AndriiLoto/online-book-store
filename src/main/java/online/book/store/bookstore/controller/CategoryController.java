@@ -3,6 +3,7 @@ package online.book.store.bookstore.controller;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import online.book.store.bookstore.dto.book.BookDto;
 import online.book.store.bookstore.dto.category.CategoryDto;
@@ -36,14 +37,15 @@ public class CategoryController {
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Create a new category",
             description = "Creates a new category and returns the created category details")
-    CategoryDto createCategory(@RequestBody CreateCategoryRequestDto categoryRequestDto) {
+    public CategoryDto createCategory(@RequestBody @Valid
+                                          CreateCategoryRequestDto categoryRequestDto) {
         return categoryService.save(categoryRequestDto);
     }
 
     @GetMapping
     @Operation(summary = "Get all categories",
             description = "Returns list of categories with pagination")
-    Page<CategoryDto> getAllCategories(@Parameter(description = "Pagination parameters")
+    public Page<CategoryDto> getAllCategories(@Parameter(description = "Pagination parameters")
                                        Pageable pageable) {
         return categoryService.findAll(pageable);
     }
@@ -61,7 +63,8 @@ public class CategoryController {
     @Operation(summary = "Update category fields by id",
             description = "Updates one or more fields of category by id")
     CategoryDto updateCategoryById(@PathVariable Long id,
-                                    @RequestBody CreateCategoryRequestDto categoryRequestDto) {
+                                    @RequestBody
+                                    @Valid CreateCategoryRequestDto categoryRequestDto) {
         return categoryService.update(id, categoryRequestDto);
     }
 
