@@ -10,7 +10,6 @@ import org.mapstruct.Mapping;
 public interface ShoppingCartMapper {
 
     @Mapping(source = "user.id", target = "userId")
-    @Mapping(source = "cartItems", target = "cartItems")
     ShoppingCartDto toShoppingCartDto(ShoppingCart shoppingCart);
 
     @Mapping(target = "user", ignore = true)

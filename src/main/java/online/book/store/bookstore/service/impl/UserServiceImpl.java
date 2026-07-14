@@ -10,11 +10,10 @@ import online.book.store.bookstore.exception.RegistrationException;
 import online.book.store.bookstore.mapper.UserMapper;
 import online.book.store.bookstore.model.Role;
 import online.book.store.bookstore.model.RoleName;
-import online.book.store.bookstore.model.ShoppingCart;
 import online.book.store.bookstore.model.User;
 import online.book.store.bookstore.repository.role.RoleRepository;
-import online.book.store.bookstore.repository.shoppingcart.ShoppingCartRepository;
 import online.book.store.bookstore.repository.user.UserRepository;
+import online.book.store.bookstore.service.ShoppingCartService;
 import online.book.store.bookstore.service.UserService;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -27,7 +26,7 @@ public class UserServiceImpl implements UserService {
     private final RoleRepository roleRepository;
     private final UserMapper userMapper;
     private final PasswordEncoder passwordEncoder;
-    private final ShoppingCartRepository shoppingCartRepository;
+    private final ShoppingCartService shoppingCartService;
 
     @Override
     public UserResponseDto register(UserRegistrationRequestDto requestDto)
@@ -44,10 +43,7 @@ public class UserServiceImpl implements UserService {
                                 + " not found in database"));
         user.setRoles(Set.of(userRole));
         User savedUser = userRepository.save(user);
-        ShoppingCart shoppingCart = new ShoppingCart();
-        shoppingCart.setUser(savedUser);
-        shoppingCartRepository.save(shoppingCart);
-
+        shoppingCartService.addUserToCart(savedUser);
         return userMapper.toUserResponseDto(savedUser);
     }
 }

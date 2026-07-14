@@ -13,5 +13,7 @@ public interface ShoppingCartService {
 
     ShoppingCartDto updateCartItem(User user, Long cartItemId, UpdateCartItemRequestDto requestDto);
 
+    void addUserToCart(User user);
+
     void deleteCartItem(User user, Long cartItemId);
 }

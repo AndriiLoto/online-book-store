@@ -97,4 +97,11 @@ public class ShoppingCartServiceImpl implements ShoppingCartService {
         );
         cartItemRepository.delete(cartItem);
     }
+
+    @Override
+    public void addUserToCart(User user) {
+        ShoppingCart shoppingCart = new ShoppingCart();
+        shoppingCart.setUser(user);
+        shoppingCartRepository.save(shoppingCart);
+    }
 }
