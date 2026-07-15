@@ -11,6 +11,7 @@ import lombok.ToString;
 @ToString
 public class CreateCartItemRequestDto {
     @NotNull
+    @Positive
     private Long bookId;
     @Positive
     private int quantity;
