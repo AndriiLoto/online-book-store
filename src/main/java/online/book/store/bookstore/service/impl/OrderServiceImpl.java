@@ -9,6 +9,7 @@ import online.book.store.bookstore.dto.order.OrderDto;
 import online.book.store.bookstore.dto.order.UpdateOrderStatusDto;
 import online.book.store.bookstore.dto.orderitem.OrderItemDto;
 import online.book.store.bookstore.exception.EntityNotFoundException;
+import online.book.store.bookstore.exception.OrderProcessingException;
 import online.book.store.bookstore.mapper.OrderItemMapper;
 import online.book.store.bookstore.mapper.OrderMapper;
 import online.book.store.bookstore.model.CartItem;
@@ -47,7 +48,7 @@ public class OrderServiceImpl implements OrderService {
                                 + user.getId()));
         Set<CartItem> cartItems = shoppingCart.getCartItems();
         if (cartItems.isEmpty()) {
-            throw new IllegalStateException("Shopping cart is empty");
+            throw new OrderProcessingException("Shopping cart is empty " + shoppingCart.getId());
         }
         Order order = new Order();
         order.setUser(user);
