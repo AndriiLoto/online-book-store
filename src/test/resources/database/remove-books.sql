@@ -1,0 +1,6 @@
+DELETE FROM books_categories
+WHERE book_id IN (201, 202, 203);
+
+DELETE FROM books
+WHERE id IN (201, 202, 203)
+   OR isbn IN ('9780000000001', '9780000000002', '9780000000003');
