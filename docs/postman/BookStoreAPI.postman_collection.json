@@ -1,0 +1,2320 @@
+{
+  "info": {
+    "_postman_id": "cf4a539b-e3db-4169-af14-b76a089b1dfb",
+    "name": "Book Store API",
+    "description": "## Book Store API\n\nThis collection provides a complete set of API endpoints for a **Book Store** application, generated from an OpenAPI specification. It covers the full lifecycle of the application's core resources and is secured using **Bearer Token authentication** (`{{bearerToken}}`).\n\nAll requests use `{{baseUrl}}` as the base URL variable, and support pagination via `page`, `size`, and `sort` query parameters where applicable.\n\n---\n\n### Resources Covered\n\n**Authentication (****`/auth`****)**  \nRegister a new user account or log in to receive an authentication token.\n\n**Books (****`/books`****)**  \nFull CRUD operations for managing books — list all books, create, retrieve, update, and delete by ID. Also supports searching by title/author and retrieving books without an assigned category.\n\n**Categories (****`/categories`****)**  \nManage book categories — list all, create new, retrieve, update, and delete by ID. Includes an endpoint to fetch all books belonging to a specific category.\n\n**Shopping Cart (****`/cart`****)**  \nView the current user's shopping cart, add items to it, update item quantities, and remove items.\n\n**Orders (****`/orders`****)**  \nPlace new orders, list all orders with pagination, update order status, and retrieve individual order items.\n\n---\n\n### Getting Started\n\n1. Set the `{{baseUrl}}` environment variable to your server's base URL (e.g., `http://localhost:8080`).\n    \n2. Use the **Login user** or **Register new user** request under `auth` to obtain a token.\n    \n3. Set the returned token as the `{{bearerToken}}` environment variable to authenticate subsequent requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "56219992",
+    "_collection_link": "https://go.postman.co/collection/56219992-cf4a539b-e3db-4169-af14-b76a089b1dfb?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "categories",
+      "item": [
+        {
+          "name": "{id}",
+          "item": [
+            {
+              "name": "books",
+              "item": [
+                {
+                  "name": "get Books By Category Id",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/categories/:id/books?page=5173&size=5075&sort=string,string",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "categories",
+                        ":id",
+                        "books"
+                      ],
+                      "query": [
+                        {
+                          "key": "page",
+                          "value": "5173"
+                        },
+                        {
+                          "key": "size",
+                          "value": "5075"
+                        },
+                        {
+                          "key": "sort",
+                          "value": "string,string"
+                        }
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "3901"
+                        }
+                      ]
+                    }
+                  },
+                  "response": [
+                    {
+                      "name": "OK",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/categories/:id/books?page=5173&size=5075&sort=string,string",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "categories",
+                            ":id",
+                            "books"
+                          ],
+                          "query": [
+                            {
+                              "key": "page",
+                              "value": "5173"
+                            },
+                            {
+                              "key": "size",
+                              "value": "5075"
+                            },
+                            {
+                              "key": "sort",
+                              "value": "string,string"
+                            }
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "3901"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "text",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "*/*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"totalElements\": 1503,\n  \"totalPages\": 2150,\n  \"pageable\": {\n    \"unpaged\": false,\n    \"paged\": true,\n    \"pageNumber\": 3753,\n    \"pageSize\": 1779,\n    \"offset\": 6437,\n    \"sort\": {\n      \"unsorted\": true,\n      \"sorted\": true,\n      \"empty\": true\n    }\n  },\n  \"numberOfElements\": 3803,\n  \"size\": 2836,\n  \"content\": [\n    {\n      \"id\": 5543,\n      \"title\": \"string\",\n      \"author\": \"string\",\n      \"isbn\": \"string\",\n      \"price\": 1124.504855822951,\n      \"description\": \"string\",\n      \"coverImage\": \"string\",\n      \"categoryIds\": [\n        136,\n        8165\n      ]\n    },\n    {\n      \"id\": 6837,\n      \"title\": \"string\",\n      \"author\": \"string\",\n      \"isbn\": \"string\",\n      \"price\": 6392.748680376453,\n      \"description\": \"string\",\n      \"coverImage\": \"string\",\n      \"categoryIds\": [\n        8833,\n        918\n      ]\n    }\n  ],\n  \"number\": 1261,\n  \"sort\": {\n    \"unsorted\": false,\n    \"sorted\": true,\n    \"empty\": false\n  },\n  \"first\": false,\n  \"last\": false,\n  \"empty\": false\n}"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Get category by id",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/categories/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "categories",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "3901"
+                    }
+                  ]
+                },
+                "description": "Returns one category by id"
+              },
+              "response": [
+                {
+                  "name": "OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: bearer",
+                        "key": "Authorization",
+                        "value": "Bearer <token>"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/categories/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "categories",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "3901"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "*/*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 1483,\n  \"name\": \"string\",\n  \"description\": \"string\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Update category fields by id",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"description\": \"string\",\n  \"name\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/categories/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "categories",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "3901"
+                    }
+                  ]
+                },
+                "description": "Updates one or more fields of category by id"
+              },
+              "response": [
+                {
+                  "name": "Accepted",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: bearer",
+                        "key": "Authorization",
+                        "value": "Bearer <token>"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"description\": \"string\",\n  \"name\": \"string\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/categories/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "categories",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "3901"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Accepted",
+                  "code": 202,
+                  "_postman_previewlanguage": "text",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "*/*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 1483,\n  \"name\": \"string\",\n  \"description\": \"string\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Delete category by id",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/categories/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "categories",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "3901"
+                    }
+                  ]
+                },
+                "description": "Deletes one category by id"
+              },
+              "response": [
+                {
+                  "name": "No Content",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "description": "Added as a part of security scheme: bearer",
+                        "key": "Authorization",
+                        "value": "Bearer <token>"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/categories/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "categories",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "3901"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "No Content",
+                  "code": 204,
+                  "_postman_previewlanguage": "text",
+                  "header": [],
+                  "cookie": [],
+                  "body": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Get all categories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "*/*"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/categories?page=5173&size=5075&sort=string,string",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categories"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "5173",
+                  "description": "Pagination parameters"
+                },
+                {
+                  "key": "size",
+                  "value": "5075",
+                  "description": "Pagination parameters"
+                },
+                {
+                  "key": "sort",
+                  "value": "string,string",
+                  "description": "Pagination parameters"
+                }
+              ]
+            },
+            "description": "Returns list of categories with pagination"
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: bearer",
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/categories?page=5173&size=5075&sort=string,string",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "categories"
+                  ],
+                  "query": [
+                    {
+                      "description": "Pagination parameters",
+                      "key": "page",
+                      "value": "5173"
+                    },
+                    {
+                      "description": "Pagination parameters",
+                      "key": "size",
+                      "value": "5075"
+                    },
+                    {
+                      "description": "Pagination parameters",
+                      "key": "sort",
+                      "value": "string,string"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "*/*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"totalElements\": 2360,\n  \"totalPages\": 3207,\n  \"pageable\": {\n    \"unpaged\": true,\n    \"paged\": false,\n    \"pageNumber\": 5527,\n    \"pageSize\": 7117,\n    \"offset\": 8713,\n    \"sort\": {\n      \"unsorted\": false,\n      \"sorted\": false,\n      \"empty\": false\n    }\n  },\n  \"numberOfElements\": 8282,\n  \"size\": 9585,\n  \"content\": [\n    {\n      \"id\": 9706,\n      \"name\": \"string\",\n      \"description\": \"string\"\n    },\n    {\n      \"id\": 5792,\n      \"name\": \"string\",\n      \"description\": \"string\"\n    }\n  ],\n  \"number\": 2530,\n  \"sort\": {\n    \"unsorted\": false,\n    \"sorted\": false,\n    \"empty\": false\n  },\n  \"first\": true,\n  \"last\": false,\n  \"empty\": true\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create a new category",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "*/*"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"string\",\n  \"name\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categories"
+              ]
+            },
+            "description": "Creates a new category and returns the created category details"
+          },
+          "response": [
+            {
+              "name": "Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: bearer",
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"description\": \"string\",\n  \"name\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/categories",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "categories"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "*/*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 1483,\n  \"name\": \"string\",\n  \"description\": \"string\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "cart",
+      "item": [
+        {
+          "name": "items",
+          "item": [
+            {
+              "name": "{cartItemId}",
+              "item": [
+                {
+                  "name": "Update shopping cart item",
+                  "request": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"quantity\": 9502\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/cart/items/:cartItemId",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "cart",
+                        "items",
+                        ":cartItemId"
+                      ],
+                      "variable": [
+                        {
+                          "key": "cartItemId",
+                          "value": "3901"
+                        }
+                      ]
+                    },
+                    "description": "Update shopping cart item for the authenticated user"
+                  },
+                  "response": [
+                    {
+                      "name": "Accepted",
+                      "originalRequest": {
+                        "method": "PUT",
+                        "header": [
+                          {
+                            "key": "Content-Type",
+                            "value": "application/json"
+                          },
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "body": {
+                          "mode": "raw",
+                          "raw": "{\n  \"quantity\": 9502\n}",
+                          "options": {
+                            "raw": {
+                              "headerFamily": "json",
+                              "language": "json"
+                            }
+                          }
+                        },
+                        "url": {
+                          "raw": "{{baseUrl}}/cart/items/:cartItemId",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "cart",
+                            "items",
+                            ":cartItemId"
+                          ],
+                          "variable": [
+                            {
+                              "key": "cartItemId",
+                              "value": "3901"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "Accepted",
+                      "code": 202,
+                      "_postman_previewlanguage": "text",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "*/*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"id\": 880,\n  \"userId\": 5607,\n  \"cartItems\": [\n    {\n      \"id\": 5702,\n      \"bookId\": 4135,\n      \"bookTitle\": \"string\",\n      \"quantity\": 6597\n    },\n    {\n      \"id\": 2930,\n      \"bookId\": 6894,\n      \"bookTitle\": \"string\",\n      \"quantity\": 1757\n    }\n  ]\n}"
+                    }
+                  ]
+                },
+                {
+                  "name": "Delete shopping cart item",
+                  "request": {
+                    "method": "DELETE",
+                    "header": [],
+                    "url": {
+                      "raw": "{{baseUrl}}/cart/items/:cartItemId",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "cart",
+                        "items",
+                        ":cartItemId"
+                      ],
+                      "variable": [
+                        {
+                          "key": "cartItemId",
+                          "value": "3901"
+                        }
+                      ]
+                    },
+                    "description": "Delete shopping cart item for the authenticated user"
+                  },
+                  "response": [
+                    {
+                      "name": "No Content",
+                      "originalRequest": {
+                        "method": "DELETE",
+                        "header": [
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/cart/items/:cartItemId",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "cart",
+                            "items",
+                            ":cartItemId"
+                          ],
+                          "variable": [
+                            {
+                              "key": "cartItemId",
+                              "value": "3901"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "No Content",
+                      "code": 204,
+                      "_postman_previewlanguage": "text",
+                      "header": [],
+                      "cookie": [],
+                      "body": ""
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Get shopping cart",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "*/*"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cart"
+              ]
+            },
+            "description": "Get shopping cart for the authenticated user"
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: bearer",
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/cart",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "cart"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "*/*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 880,\n  \"userId\": 5607,\n  \"cartItems\": [\n    {\n      \"id\": 5702,\n      \"bookId\": 4135,\n      \"bookTitle\": \"string\",\n      \"quantity\": 6597\n    },\n    {\n      \"id\": 2930,\n      \"bookId\": 6894,\n      \"bookTitle\": \"string\",\n      \"quantity\": 1757\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Add item to shopping cart",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "*/*"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookId\": 9593,\n  \"quantity\": 314\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/cart",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "cart"
+              ]
+            },
+            "description": "Add item to shopping cart for the authenticated user"
+          },
+          "response": [
+            {
+              "name": "Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: bearer",
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"bookId\": 9593,\n  \"quantity\": 314\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/cart",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "cart"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "*/*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 880,\n  \"userId\": 5607,\n  \"cartItems\": [\n    {\n      \"id\": 5702,\n      \"bookId\": 4135,\n      \"bookTitle\": \"string\",\n      \"quantity\": 6597\n    },\n    {\n      \"id\": 2930,\n      \"bookId\": 6894,\n      \"bookTitle\": \"string\",\n      \"quantity\": 1757\n    }\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "books",
+      "item": [
+        {
+          "name": "{id}",
+          "item": [
+            {
+              "name": "without-categories",
+              "item": [
+                {
+                  "name": "Get book by id without category id",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/books/:id/without-categories",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "books",
+                        ":id",
+                        "without-categories"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "3901"
+                        }
+                      ]
+                    },
+                    "description": "Returns one book by id without category id"
+                  },
+                  "response": [
+                    {
+                      "name": "OK",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/books/:id/without-categories",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "books",
+                            ":id",
+                            "without-categories"
+                          ],
+                          "variable": [
+                            {
+                              "key": "id",
+                              "value": "3901"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "text",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "*/*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"id\": 5242,\n  \"title\": \"string\",\n  \"author\": \"string\",\n  \"isbn\": \"string\",\n  \"price\": 3480.70144408669,\n  \"description\": \"string\",\n  \"coverImage\": \"string\"\n}"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "Get book by id",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/books/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "books",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "3901"
+                    }
+                  ]
+                },
+                "description": "Returns one book by id"
+              },
+              "response": [
+                {
+                  "name": "OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: bearer",
+                        "key": "Authorization",
+                        "value": "Bearer <token>"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/books/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "books",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "3901"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "*/*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 7261,\n  \"title\": \"string\",\n  \"author\": \"string\",\n  \"isbn\": \"string\",\n  \"price\": 6687.57771418266,\n  \"description\": \"string\",\n  \"coverImage\": \"string\",\n  \"categoryIds\": [\n    1014,\n    5503\n  ]\n}"
+                }
+              ]
+            },
+            {
+              "name": "Update book fields by id",
+              "request": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"author\": \"string\",\n  \"categoryIds\": [\n    362\n  ],\n  \"isbn\": \"string\",\n  \"price\": 1016.3205373419015,\n  \"title\": \"string\",\n  \"description\": \"string\",\n  \"coverImage\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/books/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "books",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "3901"
+                    }
+                  ]
+                },
+                "description": "Updates one or more fields of book by id"
+              },
+              "response": [
+                {
+                  "name": "Accepted",
+                  "originalRequest": {
+                    "method": "PUT",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: bearer",
+                        "key": "Authorization",
+                        "value": "Bearer <token>"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"author\": \"string\",\n  \"categoryIds\": [\n    362\n  ],\n  \"isbn\": \"string\",\n  \"price\": 1016.3205373419015,\n  \"title\": \"string\",\n  \"description\": \"string\",\n  \"coverImage\": \"string\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/books/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "books",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "3901"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Accepted",
+                  "code": 202,
+                  "_postman_previewlanguage": "text",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "*/*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 7261,\n  \"title\": \"string\",\n  \"author\": \"string\",\n  \"isbn\": \"string\",\n  \"price\": 6687.57771418266,\n  \"description\": \"string\",\n  \"coverImage\": \"string\",\n  \"categoryIds\": [\n    1014,\n    5503\n  ]\n}"
+                }
+              ]
+            },
+            {
+              "name": "Delete book by id",
+              "request": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/books/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "books",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "3901"
+                    }
+                  ]
+                },
+                "description": "Deletes one book by id"
+              },
+              "response": [
+                {
+                  "name": "No Content",
+                  "originalRequest": {
+                    "method": "DELETE",
+                    "header": [
+                      {
+                        "description": "Added as a part of security scheme: bearer",
+                        "key": "Authorization",
+                        "value": "Bearer <token>"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/books/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "books",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "3901"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "No Content",
+                  "code": 204,
+                  "_postman_previewlanguage": "text",
+                  "header": [],
+                  "cookie": [],
+                  "body": ""
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "without-categories",
+          "item": [
+            {
+              "name": "Get all books without category id",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/books/without-categories?page=5173&size=5075&sort=string,string",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "books",
+                    "without-categories"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "5173"
+                    },
+                    {
+                      "key": "size",
+                      "value": "5075"
+                    },
+                    {
+                      "key": "sort",
+                      "value": "string,string"
+                    }
+                  ]
+                },
+                "description": "Returns list of books without category id with pagination"
+              },
+              "response": [
+                {
+                  "name": "OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: bearer",
+                        "key": "Authorization",
+                        "value": "Bearer <token>"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/books/without-categories?page=5173&size=5075&sort=string,string",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "books",
+                        "without-categories"
+                      ],
+                      "query": [
+                        {
+                          "key": "page",
+                          "value": "5173"
+                        },
+                        {
+                          "key": "size",
+                          "value": "5075"
+                        },
+                        {
+                          "key": "sort",
+                          "value": "string,string"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "*/*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"totalElements\": 5618,\n  \"totalPages\": 8981,\n  \"pageable\": {\n    \"unpaged\": false,\n    \"paged\": false,\n    \"pageNumber\": 8737,\n    \"pageSize\": 7898,\n    \"offset\": 109,\n    \"sort\": {\n      \"unsorted\": false,\n      \"sorted\": true,\n      \"empty\": false\n    }\n  },\n  \"numberOfElements\": 1919,\n  \"size\": 303,\n  \"content\": [\n    {\n      \"id\": 9998,\n      \"title\": \"string\",\n      \"author\": \"string\",\n      \"isbn\": \"string\",\n      \"price\": 6746.96973875631,\n      \"description\": \"string\",\n      \"coverImage\": \"string\"\n    },\n    {\n      \"id\": 8699,\n      \"title\": \"string\",\n      \"author\": \"string\",\n      \"isbn\": \"string\",\n      \"price\": 4761.077149812335,\n      \"description\": \"string\",\n      \"coverImage\": \"string\"\n    }\n  ],\n  \"number\": 1862,\n  \"sort\": {\n    \"unsorted\": false,\n    \"sorted\": true,\n    \"empty\": true\n  },\n  \"first\": true,\n  \"last\": false,\n  \"empty\": true\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "search",
+          "item": [
+            {
+              "name": "Search books",
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/books/search?title=string,string&author=string,string",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "books",
+                    "search"
+                  ],
+                  "query": [
+                    {
+                      "key": "title",
+                      "value": "string,string"
+                    },
+                    {
+                      "key": "author",
+                      "value": "string,string"
+                    }
+                  ]
+                },
+                "description": "Searches for books using specified parameters"
+              },
+              "response": [
+                {
+                  "name": "OK",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: bearer",
+                        "key": "Authorization",
+                        "value": "Bearer <token>"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/books/search?title=string,string&author=string,string",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "books",
+                        "search"
+                      ],
+                      "query": [
+                        {
+                          "key": "title",
+                          "value": "string,string"
+                        },
+                        {
+                          "key": "author",
+                          "value": "string,string"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "*/*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "[\n  {\n    \"id\": 9254,\n    \"title\": \"string\",\n    \"author\": \"string\",\n    \"isbn\": \"string\",\n    \"price\": 2685.675814623909,\n    \"description\": \"string\",\n    \"coverImage\": \"string\",\n    \"categoryIds\": [\n      8056,\n      2927\n    ]\n  },\n  {\n    \"id\": 4780,\n    \"title\": \"string\",\n    \"author\": \"string\",\n    \"isbn\": \"string\",\n    \"price\": 1901.1715710119624,\n    \"description\": \"string\",\n    \"coverImage\": \"string\",\n    \"categoryIds\": [\n      4365,\n      1721\n    ]\n  }\n]"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Get all books",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "*/*"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/books?page=5173&size=5075&sort=string,string",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "books"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "5173",
+                  "description": "Pagination parameters"
+                },
+                {
+                  "key": "size",
+                  "value": "5075",
+                  "description": "Pagination parameters"
+                },
+                {
+                  "key": "sort",
+                  "value": "string,string",
+                  "description": "Pagination parameters"
+                }
+              ]
+            },
+            "description": "Returns list of books with pagination"
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: bearer",
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/books?page=5173&size=5075&sort=string,string",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "books"
+                  ],
+                  "query": [
+                    {
+                      "description": "Pagination parameters",
+                      "key": "page",
+                      "value": "5173"
+                    },
+                    {
+                      "description": "Pagination parameters",
+                      "key": "size",
+                      "value": "5075"
+                    },
+                    {
+                      "description": "Pagination parameters",
+                      "key": "sort",
+                      "value": "string,string"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "*/*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"totalElements\": 1503,\n  \"totalPages\": 2150,\n  \"pageable\": {\n    \"unpaged\": false,\n    \"paged\": true,\n    \"pageNumber\": 3753,\n    \"pageSize\": 1779,\n    \"offset\": 6437,\n    \"sort\": {\n      \"unsorted\": true,\n      \"sorted\": true,\n      \"empty\": true\n    }\n  },\n  \"numberOfElements\": 3803,\n  \"size\": 2836,\n  \"content\": [\n    {\n      \"id\": 5543,\n      \"title\": \"string\",\n      \"author\": \"string\",\n      \"isbn\": \"string\",\n      \"price\": 1124.504855822951,\n      \"description\": \"string\",\n      \"coverImage\": \"string\",\n      \"categoryIds\": [\n        136,\n        8165\n      ]\n    },\n    {\n      \"id\": 6837,\n      \"title\": \"string\",\n      \"author\": \"string\",\n      \"isbn\": \"string\",\n      \"price\": 6392.748680376453,\n      \"description\": \"string\",\n      \"coverImage\": \"string\",\n      \"categoryIds\": [\n        8833,\n        918\n      ]\n    }\n  ],\n  \"number\": 1261,\n  \"sort\": {\n    \"unsorted\": false,\n    \"sorted\": true,\n    \"empty\": false\n  },\n  \"first\": false,\n  \"last\": false,\n  \"empty\": false\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create a new book",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "*/*"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"author\": \"string\",\n  \"categoryIds\": [\n    362\n  ],\n  \"isbn\": \"string\",\n  \"price\": 1016.3205373419015,\n  \"title\": \"string\",\n  \"description\": \"string\",\n  \"coverImage\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/books",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "books"
+              ]
+            },
+            "description": "Creates a new book and returns the created book details"
+          },
+          "response": [
+            {
+              "name": "Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: bearer",
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"author\": \"string\",\n  \"categoryIds\": [\n    362\n  ],\n  \"isbn\": \"string\",\n  \"price\": 1016.3205373419015,\n  \"title\": \"string\",\n  \"description\": \"string\",\n  \"coverImage\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/books",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "books"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "*/*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 7261,\n  \"title\": \"string\",\n  \"author\": \"string\",\n  \"isbn\": \"string\",\n  \"price\": 6687.57771418266,\n  \"description\": \"string\",\n  \"coverImage\": \"string\",\n  \"categoryIds\": [\n    1014,\n    5503\n  ]\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "orders",
+      "item": [
+        {
+          "name": "{orderId}",
+          "item": [
+            {
+              "name": "items",
+              "item": [
+                {
+                  "name": "{itemId}",
+                  "item": [
+                    {
+                      "name": "get Order Item",
+                      "request": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/orders/:orderId/items/:itemId",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "orders",
+                            ":orderId",
+                            "items",
+                            ":itemId"
+                          ],
+                          "variable": [
+                            {
+                              "key": "orderId",
+                              "value": "3901"
+                            },
+                            {
+                              "key": "itemId",
+                              "value": "3901"
+                            }
+                          ]
+                        },
+                        "description": "Get order item for the authenticated user"
+                      },
+                      "response": [
+                        {
+                          "name": "OK",
+                          "originalRequest": {
+                            "method": "GET",
+                            "header": [
+                              {
+                                "key": "Accept",
+                                "value": "*/*"
+                              },
+                              {
+                                "description": "Added as a part of security scheme: bearer",
+                                "key": "Authorization",
+                                "value": "Bearer <token>"
+                              }
+                            ],
+                            "url": {
+                              "raw": "{{baseUrl}}/orders/:orderId/items/:itemId",
+                              "host": [
+                                "{{baseUrl}}"
+                              ],
+                              "path": [
+                                "orders",
+                                ":orderId",
+                                "items",
+                                ":itemId"
+                              ],
+                              "variable": [
+                                {
+                                  "key": "orderId",
+                                  "value": "3901"
+                                },
+                                {
+                                  "key": "itemId",
+                                  "value": "3901"
+                                }
+                              ]
+                            }
+                          },
+                          "status": "OK",
+                          "code": 200,
+                          "_postman_previewlanguage": "text",
+                          "header": [
+                            {
+                              "key": "Content-Type",
+                              "value": "*/*"
+                            }
+                          ],
+                          "cookie": [],
+                          "body": "{\n  \"id\": 2504,\n  \"bookId\": 7738,\n  \"quantity\": 2289\n}"
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "name": "get Order Items",
+                  "request": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/orders/:orderId/items?page=5173&size=5075&sort=string,string",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "orders",
+                        ":orderId",
+                        "items"
+                      ],
+                      "query": [
+                        {
+                          "key": "page",
+                          "value": "5173"
+                        },
+                        {
+                          "key": "size",
+                          "value": "5075"
+                        },
+                        {
+                          "key": "sort",
+                          "value": "string,string"
+                        }
+                      ],
+                      "variable": [
+                        {
+                          "key": "orderId",
+                          "value": "3901"
+                        }
+                      ]
+                    },
+                    "description": "Get order items for the authenticated user"
+                  },
+                  "response": [
+                    {
+                      "name": "OK",
+                      "originalRequest": {
+                        "method": "GET",
+                        "header": [
+                          {
+                            "key": "Accept",
+                            "value": "*/*"
+                          },
+                          {
+                            "description": "Added as a part of security scheme: bearer",
+                            "key": "Authorization",
+                            "value": "Bearer <token>"
+                          }
+                        ],
+                        "url": {
+                          "raw": "{{baseUrl}}/orders/:orderId/items?page=5173&size=5075&sort=string,string",
+                          "host": [
+                            "{{baseUrl}}"
+                          ],
+                          "path": [
+                            "orders",
+                            ":orderId",
+                            "items"
+                          ],
+                          "query": [
+                            {
+                              "key": "page",
+                              "value": "5173"
+                            },
+                            {
+                              "key": "size",
+                              "value": "5075"
+                            },
+                            {
+                              "key": "sort",
+                              "value": "string,string"
+                            }
+                          ],
+                          "variable": [
+                            {
+                              "key": "orderId",
+                              "value": "3901"
+                            }
+                          ]
+                        }
+                      },
+                      "status": "OK",
+                      "code": 200,
+                      "_postman_previewlanguage": "text",
+                      "header": [
+                        {
+                          "key": "Content-Type",
+                          "value": "*/*"
+                        }
+                      ],
+                      "cookie": [],
+                      "body": "{\n  \"totalElements\": 9964,\n  \"totalPages\": 8853,\n  \"pageable\": {\n    \"unpaged\": true,\n    \"paged\": true,\n    \"pageNumber\": 5415,\n    \"pageSize\": 1204,\n    \"offset\": 2706,\n    \"sort\": {\n      \"unsorted\": false,\n      \"sorted\": true,\n      \"empty\": false\n    }\n  },\n  \"numberOfElements\": 2473,\n  \"size\": 97,\n  \"content\": [\n    {\n      \"id\": 8367,\n      \"bookId\": 7300,\n      \"quantity\": 9083\n    },\n    {\n      \"id\": 7790,\n      \"bookId\": 9728,\n      \"quantity\": 2460\n    }\n  ],\n  \"number\": 6409,\n  \"sort\": {\n    \"unsorted\": false,\n    \"sorted\": true,\n    \"empty\": true\n  },\n  \"first\": false,\n  \"last\": true,\n  \"empty\": false\n}"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "name": "update Order Status",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status\": \"DELIVERED\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/orders/:orderId",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "orders",
+                    ":orderId"
+                  ],
+                  "variable": [
+                    {
+                      "key": "orderId",
+                      "value": "3901"
+                    }
+                  ]
+                },
+                "description": "Update order status by an admin"
+              },
+              "response": [
+                {
+                  "name": "OK",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: bearer",
+                        "key": "Authorization",
+                        "value": "Bearer <token>"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"status\": \"DELIVERED\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/orders/:orderId",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "orders",
+                        ":orderId"
+                      ],
+                      "variable": [
+                        {
+                          "key": "orderId",
+                          "value": "3901"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "*/*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 3396,\n  \"userId\": 4636,\n  \"orderItems\": [\n    {\n      \"id\": 7865,\n      \"bookId\": 9569,\n      \"quantity\": 9836\n    },\n    {\n      \"id\": 7756,\n      \"bookId\": 1391,\n      \"quantity\": 8212\n    }\n  ],\n  \"orderDate\": \"1970-09-06T11:47:44.515Z\",\n  \"total\": 454.49470419387404,\n  \"status\": \"DELIVERED\"\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "find All Orders",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "*/*"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/orders?page=5173&size=5075&sort=string,string",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "5173"
+                },
+                {
+                  "key": "size",
+                  "value": "5075"
+                },
+                {
+                  "key": "sort",
+                  "value": "string,string"
+                }
+              ]
+            },
+            "description": "Get all orders for the authenticated user"
+          },
+          "response": [
+            {
+              "name": "OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: bearer",
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/orders?page=5173&size=5075&sort=string,string",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "orders"
+                  ],
+                  "query": [
+                    {
+                      "key": "page",
+                      "value": "5173"
+                    },
+                    {
+                      "key": "size",
+                      "value": "5075"
+                    },
+                    {
+                      "key": "sort",
+                      "value": "string,string"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "*/*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"totalElements\": 4730,\n  \"totalPages\": 6438,\n  \"pageable\": {\n    \"unpaged\": true,\n    \"paged\": true,\n    \"pageNumber\": 6516,\n    \"pageSize\": 2558,\n    \"offset\": 2754,\n    \"sort\": {\n      \"unsorted\": false,\n      \"sorted\": false,\n      \"empty\": true\n    }\n  },\n  \"numberOfElements\": 6075,\n  \"size\": 9989,\n  \"content\": [\n    {\n      \"id\": 5617,\n      \"userId\": 4186,\n      \"orderItems\": [\n        {\n          \"id\": 6239,\n          \"bookId\": 66,\n          \"quantity\": 8098\n        },\n        {\n          \"id\": 8938,\n          \"bookId\": 3570,\n          \"quantity\": 6967\n        }\n      ],\n      \"orderDate\": \"1948-01-17T11:41:32.782Z\",\n      \"total\": 6617.493832200884,\n      \"status\": \"DELIVERED\"\n    },\n    {\n      \"id\": 485,\n      \"userId\": 766,\n      \"orderItems\": [\n        {\n          \"id\": 1173,\n          \"bookId\": 7692,\n          \"quantity\": 5097\n        },\n        {\n          \"id\": 6463,\n          \"bookId\": 9706,\n          \"quantity\": 6445\n        }\n      ],\n      \"orderDate\": \"2008-12-14T20:52:49.757Z\",\n      \"total\": 874.0258625012343,\n      \"status\": \"COMPLETED\"\n    }\n  ],\n  \"number\": 8755,\n  \"sort\": {\n    \"unsorted\": false,\n    \"sorted\": true,\n    \"empty\": true\n  },\n  \"first\": true,\n  \"last\": false,\n  \"empty\": true\n}"
+            }
+          ]
+        },
+        {
+          "name": "place Order",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "*/*"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"shippingAddress\": \"string\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders"
+              ]
+            },
+            "description": "Place a new order for the authenticated user"
+          },
+          "response": [
+            {
+              "name": "Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: bearer",
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"shippingAddress\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/orders",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "orders"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "text",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "*/*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 3396,\n  \"userId\": 4636,\n  \"orderItems\": [\n    {\n      \"id\": 7865,\n      \"bookId\": 9569,\n      \"quantity\": 9836\n    },\n    {\n      \"id\": 7756,\n      \"bookId\": 1391,\n      \"quantity\": 8212\n    }\n  ],\n  \"orderDate\": \"1970-09-06T11:47:44.515Z\",\n  \"total\": 454.49470419387404,\n  \"status\": \"DELIVERED\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "auth",
+      "item": [
+        {
+          "name": "registration",
+          "item": [
+            {
+              "name": "Register new user",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"Jj3wT@YEPXJfrxSyLTfjiTagIagIBQ.onz\",\n  \"firstName\": \"string\",\n  \"lastName\": \"string\",\n  \"password\": \"stringstring\",\n  \"repeatPassword\": \"string\",\n  \"shippingAddress\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/auth/registration",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "registration"
+                  ]
+                },
+                "description": "Registers new user to the DB"
+              },
+              "response": [
+                {
+                  "name": "OK",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: bearer",
+                        "key": "Authorization",
+                        "value": "Bearer <token>"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"email\": \"Jj3wT@YEPXJfrxSyLTfjiTagIagIBQ.onz\",\n  \"firstName\": \"string\",\n  \"lastName\": \"string\",\n  \"password\": \"stringstring\",\n  \"repeatPassword\": \"string\",\n  \"shippingAddress\": \"string\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/auth/registration",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "auth",
+                        "registration"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "*/*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 111,\n  \"email\": \"string\",\n  \"firstName\": \"string\",\n  \"lastName\": \"string\",\n  \"shippingAddress\": \"string\"\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "login",
+          "item": [
+            {
+              "name": "Login user",
+              "request": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "*/*"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"HodatcTebPijHK@eWWFDNN.oakh\",\n  \"password\": \"string\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/auth/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "auth",
+                    "login"
+                  ]
+                },
+                "description": "Logs in user to the system"
+              },
+              "response": [
+                {
+                  "name": "OK",
+                  "originalRequest": {
+                    "method": "POST",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "*/*"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: bearer",
+                        "key": "Authorization",
+                        "value": "Bearer <token>"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"email\": \"HodatcTebPijHK@eWWFDNN.oakh\",\n  \"password\": \"string\"\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/auth/login",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "auth",
+                        "login"
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "text",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "*/*"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"token\": \"string\"\n}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{bearerToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          ""
+        ]
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ]
+}
