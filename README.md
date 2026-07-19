@@ -137,6 +137,26 @@ Install the following tools:
 - Docker Desktop
 - Maven, or use the included Maven wrapper
 
+### 📥 Clone the Repository
+
+Clone the project from GitHub:
+
+```bash
+git clone https://github.com/<your-username>/<your-repository-name>.git
+```
+
+Or with SSH:
+
+```bash
+git clone git@github.com:<your-username>/<your-repository-name>.git
+```
+
+Move into the project directory:
+
+```bash
+cd <your-repository-name>
+```
+
 ### ⚙️ Environment Variables
 
 Create a `.env` file in the project root. You can copy the template:
